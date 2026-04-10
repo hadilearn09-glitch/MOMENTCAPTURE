@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moment Captured Studio | Jasa Photobooth Premium</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e91e63;
+            --bg-light: #f9f9f9;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --white: #ffffff;
+            --shadow: 0 5px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s ease, height 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+        }
+
+        .btn:active::after {
+            width: 300px;
+            height: 300px;
+            opacity: 1;
+            transition: width 0s, height 0s, opacity 0s;
+        }
+
+        .btn:active {
+            transform: scale(0.95) !important;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #c2185b;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--white);
+            color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-dark-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-dark-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.3);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            opacity: 0.8;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            color: var(--primary-color);
+            transition: var(--transition);
+            padding: 5px 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-links a:active {
+            transform: scale(0.95);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-color);
+            transition: var(--transition);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobile-menu-btn:active {
+            transform: scale(0.9);
+        }
+
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.65), rgba(44, 62, 80, 0.65)), 
+                        url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1920&h=1080&fit=crop&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            animation: fadeInUp 0.8s ease 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease 0.4s forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 0.9;
+                transform: translateY(0);
+            }
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .about-img img:hover {
+            transform: scale(1.02);
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .about-text ul li {
+            margin-bottom: 8px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .about-text ul li:hover {
+            color: var(--text-dark);
+            transform: translateX(5px);
+        }
+
+        .packages {
+            background-color: var(--bg-light);
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .package-card.featured {
+            border: 2px solid var(--accent-color);
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .package-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .package-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .package-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .package-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-light);
+        }
+
+        .package-features {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .package-features li {
+            margin-bottom: 10px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .package-features li:hover {
+            color: var(--text-dark);
+        }
+
+        .package-features i {
+            color: var(--accent-color);
+            margin-right: 10px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 300px;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            color: var(--white);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .gallery-overlay p {
+            color: rgba(255,255,255,0.7);
+            font-size: 0.8rem;
+        }
+
+        .overlay-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 50px;
+            height: 50px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .overlay-icon {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .overlay-icon i {
+            color: var(--white);
+            font-size: 1.2rem;
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .lightbox-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 900px;
+            width: 90%;
+            transform: scale(0.8) translateY(30px);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .lightbox-image-wrapper {
+            position: relative;
+            width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .lightbox-image-wrapper img {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: cover;
+            display: block;
+        }
+
+        .lightbox-desc {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px 35px;
+            margin-top: 20px;
+            width: 100%;
+            text-align: left;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .lightbox-desc h3 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lightbox-desc h3 i {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .lightbox-desc .lightbox-category {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 12px;
+        }
+
+        .lightbox-desc p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.3rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+            z-index: 2001;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .lightbox-close:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: rotate(90deg);
+        }
+
+        .lightbox-close:active {
+            transform: rotate(90deg) scale(0.9);
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+            z-index: 2001;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .lightbox-nav:hover {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .lightbox-nav:active {
+            transform: translateY(-50%) scale(0.9);
+        }
+
+        .lightbox-prev {
+            left: 20px;
+        }
+
+        .lightbox-next {
+            right: 20px;
+        }
+
+        .lightbox-counter {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+            z-index: 2001;
+        }
+
+        .features {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .features .section-title {
+            color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            padding: 30px 15px;
+            border-radius: 12px;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .feature-item:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-5px);
+        }
+
+        .feature-item i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        .feature-item:hover i {
+            transform: scale(1.15);
+        }
+
+        .feature-item h3 {
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .feature-item p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0;
+            background: var(--white);
+            box-shadow: var(--shadow);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .contact-info {
+            flex: 1;
+            padding: 40px;
+            background-color: var(--primary-color);
+            color: var(--white);
+            min-width: 300px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            cursor: default;
+        }
+
+        .info-item:hover {
+            transform: translateX(5px);
+        }
+
+        .info-item i {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: var(--accent-color);
+        }
+
+        .contact-form {
+            flex: 2;
+            padding: 40px;
+            min-width: 300px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(233, 30, 99, 0.1);
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast i {
+            color: #4caf50;
+            font-size: 1.2rem;
+        }
+
+        footer {
+            background-color: #222;
+            color: #ccc;
+            padding: 50px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 30px;
+        }
+
+        .footer-col h4 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent-color);
+            transform: translateX(3px);
+        }
+
+        .footer-col ul li a:active {
+            transform: translateX(3px) scale(0.95);
+        }
+
+        .social-links a {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: var(--white);
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: var(--transition);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+        }
+
+        .social-links a:active {
+            transform: translateY(0) scale(0.9);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        .float-wa {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            -webkit-tap-highlight-color: transparent;
+            animation: floatPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes floatPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+            50% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+        }
+
+        .float-wa:hover {
+            transform: scale(1.1);
+            background-color: #20b858;
+        }
+
+        .float-wa:active {
+            transform: scale(0.95);
+            animation: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: all 0.4s ease-in-out;
+            }
+
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .lightbox-desc {
+                padding: 20px;
+            }
+
+            .lightbox-desc h3 {
+                font-size: 1.1rem;
+            }
+
+            .lightbox-nav {
+                width: 40px;
+                height: 40px;
+                font-size: 1rem;
+            }
+
+            .lightbox-prev {
+                left: 10px;
+            }
+
+            .lightbox-next {
+                right: 10px;
+            }
+
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 220px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+                gap: 10px;
+            }
+
+            .gallery-item {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#hero" class="logo">
+                    MOMENT<span>CAPTURED</span>
+                </a>
+                <div class="mobile-menu-btn" id="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="#hero">Beranda</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#packages">Paket Harga</a></li>
+                    <li><a href="#gallery">Galeri</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <div class="container hero-content">
+                <h1>Abadikan Setiap Momen<br>Spesial Anda</h1>
+                <p>Jasa Photobooth profesional untuk pernikahan, ulang tahun, acara kantor, dan event eksklusif lainnya. Foto instan, kualitas premium.</p>
+                <div class="hero-buttons">
+                    <a href="#packages" class="btn btn-primary">Lihat Paket</a>
+                    <a href="#gallery" class="btn btn-outline">Galeri Foto</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-img reveal">
+                        <img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?w=600&h=400&fit=crop&q=80" alt="Tim Fotografer Profesional">
+                    </div>
+                    <div class="about-text reveal">
+                        <h2>Siapa Kami?</h2>
+                        <p><strong>Moment Captured Studio</strong> adalah penyedia layanan photobooth yang berdedikasi untuk mengubah acara biasa menjadi kenangan tak terlupakan.</p>
+                        <p>Kami menyediakan peralatan fotografi terbaru, pencahayaan studio (softbox), dan berbagai properti lucu untuk memastikan tamu Anda senang dan puas. Cetak foto instan hanya dalam hitungan detik!</p>
+                        <ul style="margin-top: 15px;">
+                            <li><i class="fas fa-check-circle" style="color: var(--accent-color);"></i> Operator Berpengalaman</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--accent-color);"></i> Properti Lengkap & Terawat</li>
+                            <li><i class="fas fa-check-circle" style="color: var(--accent-color);"></i> Kualitas Cetak Premium</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding features">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title">Mengapa Memilih Kami?</h2>
+                    <p class="section-subtitle" style="color: rgba(255,255,255,0.8);">Kami memberikan pengalaman photobooth terbaik untuk Anda dan tamu undangan.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-item reveal">
+                        <i class="fas fa-camera-retro"></i>
+                        <h3>Kamera DSLR</h3>
+                        <p>Hasil foto jernih dan tajam dengan kamera profesional.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fas fa-print"></i>
+                        <h3>Cetak Instan</h3>
+                        <p>Cetak foto on-site dalam 10-15 detik.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fas fa-smile-wink"></i>
+                        <h3>Properti Lucu</h3>
+                        <p>Ribuan pilihan properti topi, kacamata, dan papan tulis.</p>
+                    </div>
+                    <div class="feature-item reveal">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Operator Ramah</h3>
+                        <p>Petugas standby yang siap membantu tamu berfoto.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="packages" class="section-padding packages">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title">Pilihan Paket</h2>
+                    <p class="section-subtitle">Pilih paket yang sesuai dengan kebutuhan acara Anda.</p>
+                </div>
+
+                <div class="packages-grid">
+                    <div class="package-card reveal">
+                        <div class="package-icon">
+                            <i class="fas fa-ticket-alt"></i>
+                        </div>
+                        <h3 class="package-name">Paket Basic</h3>
+                        <div class="package-price">Rp 1.500.000 <span>/ 2 Jam</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> 1x Backdrop Polos</li>
+                            <li><i class="fas fa-check"></i> Unlimited Shoot</li>
+                            <li><i class="fas fa-check"></i> Cetak 4R (1 lembar)</li>
+                            <li><i class="fas fa-check"></i> Softfile via Google Drive</li>
+                            <li><i class="fas fa-check"></i> 1 Operator</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-dark-outline">Pilih Paket</a>
+                    </div>
+
+                    <div class="package-card featured reveal">
+                        <div class="badge">POPULAR</div>
+                        <div class="package-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3 class="package-name">Paket Premium</h3>
+                        <div class="package-price">Rp 2.500.000 <span>/ 3 Jam</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> Premium Backdrop Custom</li>
+                            <li><i class="fas fa-check"></i> Unlimited Shoot</li>
+                            <li><i class="fas fa-check"></i> Cetak Strip (2 lembar)</li>
+                            <li><i class="fas fa-check"></i> Sudut Lipat (Corners)</li>
+                            <li><i class="fas fa-check"></i> Lengkap Props & Lighting</li>
+                            <li><i class="fas fa-check"></i> Softfile & Editan Dasar</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-primary">Pilih Paket</a>
+                    </div>
+
+                    <div class="package-card reveal">
+                        <div class="package-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="package-name">Paket Wedding</h3>
+                        <div class="package-price">Rp 4.000.000 <span>/ 4 Jam</span></div>
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> Elegant Backdrop</li>
+                            <li><i class="fas fa-check"></i> Unlimited Shoot</li>
+                            <li><i class="fas fa-check"></i> Cetak Strip (2 lembar)</li>
+                            <li><i class="fas fa-check"></i> Album Kolase Eksklusif</li>
+                            <li><i class="fas fa-check"></i> VIP Attendant</li>
+                            <li><i class="fas fa-check"></i> Video Boomerang</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-dark-outline">Pilih Paket</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery" class="section-padding">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title">Galeri Momen</h2>
+                    <p class="section-subtitle">Klik foto untuk melihat detail dan deskripsi acara.</p>
+                </div>
+                <div class="gallery-grid">
+
+                    <!-- 1. Pernikahan — pasangan pengantin -->
+                    <div class="gallery-item reveal" data-index="0">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=600&fit=crop&q=80" alt="Pernikahan Anisa & Rizky">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Pernikahan Anisa & Rizky</h4>
+                            <p>Wedding Reception</p>
+                        </div>
+                    </div>
+
+                    <!-- 2. Ulang Tahun — kue & balon -->
+                    <div class="gallery-item reveal" data-index="1">
+                        <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&h=600&fit=crop&q=80" alt="Sweet Seventeen Dinda">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Sweet Seventeen Dinda</h4>
+                            <p>Ulang Tahun Ke-17</p>
+                        </div>
+                    </div>
+
+                    <!-- 3. Acara Perusahaan — seminar/gathering -->
+                    <div class="gallery-item reveal" data-index="2">
+                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&h=600&fit=crop&q=80" alt="Family Gathering PT. Maju">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Family Gathering PT. Maju</h4>
+                            <p>Acara Perusahaan</p>
+                        </div>
+                    </div>
+
+                    <!-- 4. Baby Shower — perlengkapan bayi -->
+                    <div class="gallery-item reveal" data-index="3">
+                        <img src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&h=600&fit=crop&q=80" alt="Baby Shower Sarah">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Baby Shower Sarah</h4>
+                            <p>Baby Shower Party</p>
+                        </div>
+                    </div>
+
+                    <!-- 5. Intimate Wedding — pasangan pengantin lagi -->
+                    <div class="gallery-item reveal" data-index="4">
+                        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=600&h=600&fit=crop&q=80" alt="Akad Nikah Fira & Budi">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Akad Nikah Fira & Budi</h4>
+                            <p>Intimate Wedding</p>
+                        </div>
+                    </div>
+
+                    <!-- 6. Reuni — teman-teman berkumpul -->
+                    <div class="gallery-item reveal" data-index="5">
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=600&fit=crop&q=80" alt="Reuni SMA Negeri 5">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Reuni SMA Negeri 5</h4>
+                            <p>School Reunion</p>
+                        </div>
+                    </div>
+
+                    <!-- 7. Grand Opening — orang merayakan -->
+                    <div class="gallery-item reveal" data-index="6">
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&h=600&fit=crop&q=80" alt="Grand Opening Toko Flora">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Grand Opening Toko Flora</h4>
+                            <p>Event Grand Opening</p>
+                        </div>
+                    </div>
+
+                    <!-- 8. Wisuda — mahasiswa berfoto -->
+                    <div class="gallery-item reveal" data-index="7">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c8f1?w=600&h=600&fit=crop&q=80" alt="Graduation UI 2023">
+                        <div class="overlay-icon"><i class="fas fa-expand"></i></div>
+                        <div class="gallery-overlay">
+                            <h4>Graduation UI 2023</h4>
+                            <p>Wisuda Universitas</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding" style="background-color: var(--bg-light);">
+            <div class="container">
+                <div class="text-center">
+                    <h2 class="section-title">Hubungi Kami</h2>
+                    <p class="section-subtitle">Siap membuat acara Anda lebih meriah? Booking sekarang!</p>
+                </div>
+
+                <div class="contact-container reveal">
+                    <div class="contact-info">
+                        <h3>Info Kontak</h3>
+                        <p style="margin-bottom: 30px; opacity: 0.9;">Jangan ragu untuk bertanya mengenai ketersediaan tanggal dan penawaran khusus.</p>
+                        
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Jl. Kamera No. 12, Jakarta Selatan</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+62 812-3456-7890</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>hello@momentcaptured.com</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fab fa-instagram"></i>
+                            <span>@momentcaptured.id</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-form">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Nama Lengkap</label>
+                                <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Nomor WhatsApp</label>
+                                <input type="tel" id="phone" placeholder="Contoh: 0812..." required>
+                            </div>
+                            <div class="form-group">
+                                <label for="package-select">Pilih Paket</label>
+                                <select id="package-select">
+                                    <option value="basic">Paket Basic</option>
+                                    <option value="premium" selected>Paket Premium</option>
+                                    <option value="wedding">Paket Wedding</option>
+                                    <option value="custom">Custom / Tanya Dulu</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Pesan / Detail Acara</label>
+                                <textarea id="message" placeholder="Tulis tanggal acara dan lokasi..."></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pesan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col" style="flex: 2; min-width: 250px;">
+                    <a href="#hero" class="logo" style="color: var(--white); margin-bottom: 15px; display: inline-block;">
+                        MOMENT<span>CAPTURED</span>
+                    </a>
+                    <p style="font-size: 0.9rem; line-height: 1.6; margin-top: 10px;">
+                        Partner terbaik untuk mengabadikan momen bahagia Anda. Layanan photobooth profesional, ramah, dan berkualitas tinggi di seluruh wilayah Jabodetabek.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigasi</h4>
+                    <ul>
+                        <li><a href="#hero">Beranda</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#packages">Harga</a></li>
+                        <li><a href="#gallery">Galeri</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Ikuti Kami</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Moment Captured Studio. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/6281234567890" class="float-wa" target="_blank" title="Chat via WhatsApp" aria-label="Chat WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Tutup">
+            <i class="fas fa-times"></i>
+        </button>
+        <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Sebelumnya">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Selanjutnya">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="lightbox-counter" id="lightbox-counter"></div>
+        <div class="lightbox-content">
+            <div class="lightbox-image-wrapper">
+                <img id="lightbox-img" src="" alt="Galeri Detail">
+            </div>
+            <div class="lightbox-desc">
+                <span class="lightbox-category" id="lightbox-category"></span>
+                <h3><i class="fas fa-camera"></i> <span id="lightbox-title"></span></h3>
+                <p id="lightbox-text"></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-text">Pesan terkirim!</span>
+    </div>
+
+    <script>
+        /* ============================================
+           DATA GALERI — URL gambar diperbarui sesuai
+           konteks pernikahan, ulang tahun, wisuda, dll
+           ============================================ */
+        const galleryData = [
+            {
+                img: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=900&h=600&fit=crop&q=80',
+                title: 'Pernikahan Anisa & Rizky',
+                category: 'Wedding Reception',
+                text: 'Acara pernikahan yang diadakan di Ballroom Hotel Indonesia Kempinski dengan dekorasi floral mewah. Photobooth kami berhasil menangkap lebih dari 500 momen bahagia dari 400 tamu undangan sepanjang malam. Backdrop custom dengan tema garden menjadi favorit para tamu.'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=900&h=600&fit=crop&q=80',
+                title: 'Sweet Seventeen Dinda',
+                category: 'Ulang Tahun Ke-17',
+                text: 'Pesta ulang tahun ke-17 Dinda dengan tema pastel yang sangat Instagramable. Photobooth strip menjadi spot paling ramai karena tamu bisa langsung mendapatkan foto cetak dengan frame lucu dan properti colorful yang sudah disiapkan.'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=900&h=600&fit=crop&q=80',
+                title: 'Family Gathering PT. Maju',
+                category: 'Acara Perusahaan',
+                text: 'Gathering tahunan karyawan PT. Maju Jaya di Taman Safari dengan diikuti 200 karyawan beserta keluarga. Photobooth outdoor kami dilengkapi dengan lighting portabel sehingga hasil foto tetap optimal meski di area terbuka.'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=900&h=600&fit=crop&q=80',
+                title: 'Baby Shower Sarah',
+                category: 'Baby Shower Party',
+                text: 'Baby shower bertema "Safari Adventure" untuk Sarah yang sedang menanti kelahiran buah hati pertama. Properti bertema hewan lucu dan backdrop bernuansa hijau sage menciptakan suasana hangat dan menyenangkan bagi seluruh tamu.'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?w=900&h=600&fit=crop&q=80',
+                title: 'Akad Nikah Fira & Budi',
+                category: 'Intimate Wedding',
+                text: 'Akad nikah intimate dengan konsep Jawa modern yang elegan. Hanya dihadiri 100 keluarga terdekat, photobooth kami menyediakan frame custom bertuliskan nama pasangan dan tanggal pernikahan sebagai souvenir digital yang berkesan.'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=900&h=600&fit=crop&q=80',
+                title: 'Reuni SMA Negeri 5',
+                category: 'School Reunion',
+                text: 'Reuni 20 tahun angkatan 2003 SMA Negeri 5 yang dihadiri lebih dari 150 alumni. Photobooth dengan backdrop foto sekolah zaman dulu menjadi spot wajib bagi semua alumni yang sudah lama tidak bertemu. Banyak momen haru dan tawa terabadikan.'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=900&h=600&fit=crop&q=80',
+                title: 'Grand Opening Toko Flora',
+                category: 'Event Grand Opening',
+                text: 'Peresmian toko bunga Flora di Pondok Indah Mall. Photobooth dengan backdrop unik dari rangkaian bunga segar langsung dari toko menjadi daya tarik utama pengunjung. Setiap foto dicetak dengan frame bertema floral eksklusif.'
+            },
+            {
+                img: 'https://images.unsplash.com/photo-1523050854058-8df90110c8f1?w=900&h=600&fit=crop&q=80',
+                title: 'Graduation UI 2023',
+                category: 'Wisuda Universitas',
+                text: 'Photobooth di area wisuda Universitas Indonesia yang melayani ratusan wisudawan dan keluarga. Backdrop bertema kampus UI lengkap dengan logo dan toga properti menjadi pilihan favorit untuk foto kenangan kelulusan bersama orang tua dan sahabat.'
+            }
+        ];
+
+        /* ============================================
+           LIGHTBOX
+           ============================================ */
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxCategory = document.getElementById('lightbox-category');
+        const lightboxText = document.getElementById('lightbox-text');
+        const lightboxCounter = document.getElementById('lightbox-counter');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+        let currentIndex = 0;
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateLightbox() {
+            const data = galleryData[currentIndex];
+            lightboxImg.src = data.img;
+            lightboxImg.alt = data.title;
+            lightboxTitle.textContent = data.title;
+            lightboxCategory.textContent = data.category;
+            lightboxText.textContent = data.text;
+            lightboxCounter.textContent = (currentIndex + 1) + ' / ' + galleryData.length;
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex - 1 + galleryData.length) % galleryData.length;
+            updateLightbox();
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % galleryData.length;
+            updateLightbox();
+        }
+
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const index = parseInt(this.getAttribute('data-index'));
+                openLightbox(index);
+            });
+        });
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxPrev.addEventListener('click', prevImage);
+        lightboxNext.addEventListener('click', nextImage);
+
+        lightbox.addEventListener('click', function(e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') prevImage();
+            if (e.key === 'ArrowRight') nextImage();
+        });
+
+        /* ============================================
+           MOBILE MENU
+           ============================================ */
+        const mobileMenuBtn = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        /* ============================================
+           TOAST NOTIFICATION
+           ============================================ */
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            toastText.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        /* ============================================
+           FORM SUBMIT
+           ============================================ */
+        const contactForm = document.getElementById('contact-form');
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nameVal = document.getElementById('name').value.trim();
+            if (nameVal) {
+                showToast('Terima kasih, ' + nameVal + '! Pesan Anda telah terkirim.');
+                contactForm.reset();
+            } else {
+                showToast('Mohon isi nama Anda terlebih dahulu.');
+            }
+        });
+
+        /* ============================================
+           SCROLL REVEAL ANIMATION
+           ============================================ */
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const siblings = entry.target.parentElement.querySelectorAll('.reveal');
+                    let delay = 0;
+                    siblings.forEach((sib, i) => {
+                        if (sib === entry.target) delay = i * 100;
+                    });
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, delay);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        /* ============================================
+           HEADER SHADOW ON SCROLL
+           ============================================ */
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+            }
+        });
+    </script>
+</body>
+</html>
